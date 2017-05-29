@@ -1,4 +1,4 @@
-# SORACOM IoT 実践トレーニング
+# ![](https://soracom.jp/img/favicon.ico) SORACOM IoT 実践トレーニング
 > 別のタブで開くには Ctrl(Windows) または command(macOS) を押しながらクリック
 ## [[101] SORACOM アカウント作成](%5B101%5D-SORACOM-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E4%BD%9C%E6%88%90)
 ## [[102] Raspberry Pi をセットアップする](%5B102%5D-Raspberry-Pi-%E3%82%92%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%99%E3%82%8B)
