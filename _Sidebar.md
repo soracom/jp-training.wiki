@@ -1,1 +1,2 @@
-[User Console](https://console.soracom.io)
+- [User Console](https://console.soracom.io)
+- [開発者向けサイト](https://dev.soracom.io/jp/)
