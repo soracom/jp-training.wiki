@@ -2,7 +2,7 @@
 
 ここでは、Raspberry Pi のセットアップ方法について解説します。
 
-トレーニングでは、OS(Raspbian) のインストールが既に終わっているため、【[Raspberry Pi を起動する](#BOOT)】から進めてください。
+### トレーニングでは、OS(Raspbian) のインストールが既に終わっているため、 【[Raspberry Pi を起動する](#BOOT)】から進めてください。
 
 ## <a name="INSTALL">OS(Raspbian) のインストール</a>
 Raspberry Pi で標準的に使用されている、Raspbian を利用します。Raspbian は Linux ディストリビューションの１つ Debian GNU/Linux を、Raspberry Pi 向けに最適化したものとなります。また、本トレーニングでは、Raspberry Pi にモニターやキーボード・マウスを接続する事を想定していないので、Lite イメージを使用します。  
