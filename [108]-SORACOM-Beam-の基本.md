@@ -10,7 +10,8 @@ SORACOM Air に接続したRaspberry Pi
 SORACOM Beam (以下Beam) を用いることで、暗号化処理が難しいデバイスに代わって、お客様のデバイスからお客様のサーバー間の通信を暗号化することが可能になります。
 
 Beam では、IoT デバイスからのデータアップロード時は、3G/LTE 閉域網を通じて Beam のエンドポイントまでデータが送信され、Beam から先のインターネットでは、Beam によって通信が暗号化され、お客様のサーバーに安全にデータを届けることができます。
-画像
+<img src="https://docs.google.com/drawings/d/18l4jJqAkTnF3CJTwrICzttBXSVUVLkavKPbZD0SNYaQ/pub?w=771&amp;h=274">
+
 具体的には Beam とお客様のサーバー間に TLS（Transport Layer Security） を利用して、アップロードだけでなくダウンロード（お客様のサーバーからお客様のデバイスへのデータ通信）の通信も暗号化されます。
 TLS を利用することによって、通信の暗号化以外にも、接続相手の認証（お客様のサーバーが悪意を持った第三者により偽装されていないかどうかをチェック）、通信内容の改ざんの検知（通信内容が悪意を持った第三者により故意に書き換えられたりしていないかをチェック）が可能になります。
 
@@ -58,6 +59,7 @@ Beam を利用するために、グループに SIM を所属させ、グルー�
 転送先 - パス ： 「/」と明記します。
 
 上記の設定後の画像はこの様になっています。
+<img src="https://docs.google.com/drawings/d/1GT-xVDPWft3WMRT1nCcIek6KMXX7Z6EXfe0V2scmqnA/pub?w=936&amp;h=687">
 画面をスクロールし、「保存」をクリックします。
 
 ### SIM のグループを変更
@@ -91,6 +93,7 @@ HTTP プロトコルで Beam にアクセスした時に HTTPS リクエスト�
 
 ### SIM　の認証情報を利用する
 SORACOM Air に接続された Raspberry Piはすでに、SORACOM によって認証されています。SORACOM は、ターゲットサーバーにSIMの情報を追加することができます。
+<img src="https://docs.google.com/drawings/d/1JTKLrHZZg8AxF473Px94pyBSdMQu2K9-xrdTa2q4Ex0/pub?w=909&amp;h=433">
 「SIM グループ」をクリックし、Rasbperry Piに利用しているSIMのグループを選択します。SORACOM Beam の設定をクリックし、右側の「...」ボタンをクリックします。
 下部の「オプション」より、「IMSI ヘッダ」、「IMEI ヘッダ」、「署名ヘッダ付与」をオンにします。「事前共有鍵」の横にある「+」ボタンをクリックします。
 「認証情報ID」と「概要」は、何でも大丈夫です。「事前共有鍵」に　「topsecret」と記入します。
@@ -136,6 +139,7 @@ Beam テストサーバーは、このリクエストがIMSI(89423xxxxxxxxxx)の
 偽装したアクセスを防ぐため、署名を確認します。サーバーは、「事前共有鍵」、IMSI、IMEI、タイムスタンプから計算します。もし署名が合致したら、このリクエストが設定したSIMからのものであると証明できます。
 
 ##　プロトコル変換（TCPからHTTPS）
+<img src="https://docs.google.com/drawings/d/1acA_cQ315US2KWhAMbq73MopUh2TfIeGAWIrUI0FrMM/pub?w=924&amp;h=438">
 もし、お客様のデバイスが HTTP(S)を利用することが出来ないが、HTTP(S)ベースのシステムに安全にデータを転送したい場合、Beam が データをプロキシーサーバーに送ります。
 TCP から HTTPS への転送を試してみましょう。
 
