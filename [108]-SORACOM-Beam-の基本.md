@@ -10,8 +10,8 @@ SORACOM Air に接続したRaspberry Pi
 SORACOM Beam (以下Beam) を用いることで、暗号化処理が難しいデバイスに代わって、お客様のデバイスからお客様のサーバー間の通信を暗号化することが可能になります。
 
 Beam では、IoT デバイスからのデータアップロード時は、3G/LTE 閉域網を通じて Beam のエンドポイントまでデータが送信され、Beam から先のインターネットでは、Beam によって通信が暗号化され、お客様のサーバーに安全にデータを届けることができます。
-<img src="https://docs.google.com/drawings/d/18l4jJqAkTnF3CJTwrICzttBXSVUVLkavKPbZD0SNYaQ/pub?w=771&amp;h=274">
 
+<img src="https://docs.google.com/drawings/d/18l4jJqAkTnF3CJTwrICzttBXSVUVLkavKPbZD0SNYaQ/pub?w=771&amp;h=274">
 具体的には Beam とお客様のサーバー間に TLS（Transport Layer Security） を利用して、アップロードだけでなくダウンロード（お客様のサーバーからお客様のデバイスへのデータ通信）の通信も暗号化されます。
 TLS を利用することによって、通信の暗号化以外にも、接続相手の認証（お客様のサーバーが悪意を持った第三者により偽装されていないかどうかをチェック）、通信内容の改ざんの検知（通信内容が悪意を持った第三者により故意に書き換えられたりしていないかをチェック）が可能になります。
 
