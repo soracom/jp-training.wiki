@@ -164,6 +164,7 @@ TCP から HTTPS への転送を試してみましょう。
 - ヘッダ操作 - 事前共有鍵 : HTTP to HTTPS　パートで作成したキーと同じものを選択します。
 
 上記の設定後の画像はこの様になっています。
+<img src="https://docs.google.com/drawings/d/1bbl3Lbaze9iSK2DNmqAo8RDZscdGPRa57pXf0vyhv3k/pub?w=940&amp;h=762">
 
 ### Raspberry Pi からテストを実行する
 nc(netcat)プログラムを利用し、TCPのソケットの生データをBeamのエンドポイントとポートを特定して送ることが出来ます。
