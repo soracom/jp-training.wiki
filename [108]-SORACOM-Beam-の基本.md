@@ -139,6 +139,7 @@ Beam テストサーバーは、このリクエストがIMSI(89423xxxxxxxxxx)の
 偽装したアクセスを防ぐため、署名を確認します。サーバーは、「事前共有鍵」、IMSI、IMEI、タイムスタンプから計算します。もし署名が合致したら、このリクエストが設定したSIMからのものであると証明できます。
 
 ##　プロトコル変換（TCPからHTTPS）
+
 <img src="https://docs.google.com/drawings/d/1acA_cQ315US2KWhAMbq73MopUh2TfIeGAWIrUI0FrMM/pub?w=924&amp;h=438">
 もし、お客様のデバイスが HTTP(S)を利用することが出来ないが、HTTP(S)ベースのシステムに安全にデータを転送したい場合、Beam が データをプロキシーサーバーに送ります。
 TCP から HTTPS への転送を試してみましょう。
