@@ -1,3 +1,4 @@
+- [ドキュメント一覧](https://github.com/soracom/jp-training/wiki)
 - [公式サイト](https://soracom.jp/)
 - [開発者向けサイト](https://dev.soracom.io/jp/)
 - [コンソール](https://console.soracom.io)
