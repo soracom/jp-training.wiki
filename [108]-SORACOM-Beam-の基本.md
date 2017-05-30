@@ -49,11 +49,11 @@ Beam を利用するために、グループに SIM を所属させ、グルー�
 「SORACOM Beam」をクリックし、Beam の設定画面を開きます。
 「＋」ボタンをクリックし、エントリポイントリストから「HTTP エントリポイント」を選択します。
 「SORACOM Beam - HTTP 設定」画面が表示されますので、中を埋めていきます。
-設定名：これはどんな名前でも構いません。ここでは「HTTP to HTTPS」と入力します。
-エントリポイント - パス：「/」と明記します。
-転送先 - ホスト名：「beamtest.soracom.io」と明記します。（これは、Beam用のテストサーバーです）
-転送先 - ポート番号：空白のまま、もしくは「443」と明記します。（HTTPSのデフォルトのポート、443を利用する場合は、「ポート番号」の記載を省略しても構いません。）
-転送先 - パス：「/」と明記します。
+設定名 ： これはどんな名前でも構いません。ここでは「HTTP to HTTPS」と入力します。
+エントリポイント - パス ： 「/」と明記します。
+転送先 - ホスト名 ： 「beamtest.soracom.io」と明記します。（これは、Beam用のテストサーバーです）
+転送先 - ポート番号 ： 空白のまま、もしくは「443」と明記します。（HTTPSのデフォルトのポート、443を利用する場合は、「ポート番号」の記載を省略しても構いません。）
+転送先 - パス ： 「/」と明記します。
 
 上記の設定後の画像はこの様になっています。
 画面をスクロールし、「保存」をクリックします。
@@ -139,29 +139,22 @@ TCP から HTTPS への転送を試してみましょう。
 ### 設定を追加する
 「SIM グループ」をクリックし、設定したいグループ名を選択します。
 「SORACOM Beam」をクリックし、Beam の設定画面を開きます。
+「+」ボタンをクリックし、エントリポイントリストを表示します。その後、「TCP → HTTP/HTTPSエントリポイント」を選択します。
+「SORACOM Beam - TCP → HTTP/HTTPS 設定」画面が表示されますので、中を埋めていきます。
+設定名 ： これはどんな名前でも構いません。ここでは「TCP to HTTPS」と入力します。
+転送先 - ホスト名 ： 「beamtest.soracom.io」と明記します。（これは、Beam用のテストサーバーです）
+転送先 - ポート番号 ： 空白のまま、もしくは「443」と明記します。（HTTPSのデフォルトのポート、443を利用する場合は、「ポート番号」の記載を省略しても構いません。）
+転送先 - パス ： 「/」と明記します。
 
-Click on "+" button to show entry point list, then choose "TCP to HTTP/HTTPS" entry point.
+ヘッダ操作 - IMSI 付与/IMEI 付与/署名ヘッダ付与 ： すべてONにします。
+ヘッダ操作 - 事前共有鍵 : HTTP to HTTPS　パートで作成したキーと同じものを選択します。
 
-"SORACOM Beam - TCP to HTTP/HTTPS configuration" dialog comes up and you need to fill information.
-
-Configuration name : this can be anything but let's input "TCP to HTTPS"
-
-Destination -> Host name : specify "beamtest.soracom.io" (this is our test server for Beam)
-
-Destination -> Port number : keep it blank or specify "443" (You can skip "Port number" if you use default port for HTTPS, which is 443/tcp)
-
-Destination -> Path : specify "/"
-
-Header manipulations -> IMSI header/IMEI header/Signature header : all ON
-
-Header manipulations -> Pre-Shared Key : choose the same key you created in HTTP to HTTPS part.
-
-It should be like this. 
+上記の設定後の画像はこの様になっています。
 
 ### Raspberry Pi からテストを実行する
-You can use nc(netcat) program to send data in raw TCP socket. Specify beam endpoint and port to connect.
-The server authenticated your SIM by checking signature, and received your data in base64 encoded format, and decoded content matches the original data you sent.
+nc(netcat)プログラムを利用し、TCPのソケットの生データをBeamのエンドポイントとポートを特定して送ることが出来ます。
+署名を確認することで、サーバーはお客様のSIMを認証することができ、base64 にエンコードされたフォーマットでデータを受け取り、お客様が送ったオリジナルのデータと同じコンテンツをデコードします。
 
 
 ## 片付け
-Since Beam configuration itself will not cause any charge, you can keep them as is for free. But if you still want to remove resources, you can delete entry point configuration or group itself.
+Beam 設定自体は費用が発生しないため、無料で設定をそのままにしておくことが出来ます。しかし、設定内容を消したい場合は、エントリポイントの設定の削除やグループ自体の削除をすることができます。
