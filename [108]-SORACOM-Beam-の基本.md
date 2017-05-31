@@ -1,6 +1,13 @@
 # [108] SORACOM Beam の基本
 ここでは、IoT デバイスから IoT バックエンドサービスへのセキュアで簡単なデータ転送方法を解説します。
 
+## 前提条件
+以下を完了し、Raspberry Pi を SORACOM Air を使用して 3G 接続出来ていること
+
+- [101 SORACOM アカウント作成](%5B101%5D-SORACOM-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E4%BD%9C%E6%88%90)
+- [102 Raspberry Pi をセットアップする](%5B102%5D-Raspberry-Pi-%E3%82%92%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%99%E3%82%8B)
+- [103 Raspberry Pi を 3G 接続する](%5B103%5D-Raspberry-Pi-%E3%82%92-3G-%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B)
+
 ## 必要なもの
 SORACOM Air に接続したRaspberry Pi
 
@@ -27,10 +34,10 @@ TLS を利用することによって、通信の暗号化以外にも、接続�
 | TCP | TCPS |
 
 ### プロトコル変換
-データを HTTP(S)エンドポイントに送信したいが、お客様のデバイスが HTTP(S) をサポートしていない場合、Beam を用いることで生のTCP/UDP データをJSONとして HTTP(S)の形に変換し送信することができます。
+データを HTTP(S)エンドポイントに送信したいが、お客様のデバイスが HTTP(S) をサポートしていない場合、Beam を用いることで生のTCP/UDP データをJSONとして HTTP(S)で送信することができます。
 この機能を利用いただくことで、デバイス側の修正を行うことなく Web API のフレームワークを使いお客様の IoT バックエンドサービスの開発が可能になります。
 
-お客様のデバイスのデータがバイナリ形式の場合、base64エンコードされたデータを、JSON形式で送信します。例えば、foober を送信する場合、JSON形式の"payload"は、{"payload"=>"Zm9vYmFyDQo="}になります。 
+お客様のデバイスのデータがバイナリ形式の場合、base64エンコードされたデータを、JSON形式で送信します。例えばバイナリデータ 0x0f06020f1201 を送信する場合、JSON形式の"payload"は、{"payload"=>"Bg8PAgES"}になります。
 
 現在、以下のプロトコル変換に対応しています。
 
@@ -67,17 +74,17 @@ Beam を利用するために、グループに SIM を所属させ、グルー�
 ### SIM のグループを変更
 画面上部左の「Menu」より「SIM 管理」に遷移し、Raspberry Piに接続しているSIMを選択し、「操作」タブから「所属グループの変更」をクリックします。
 どのグループに所属させるかを設定するため、 ▼ をクリックしリストを表示します。先ほど作成したグループを選択します。
-最後に、「　グループ変更」をクリックします。
+最後に、「グループ変更」をクリックします。
 
 ### Raspberry Pi からテストを実行する
 これで、準備はすべて完了しました。Raspberry Piにログインし、下記のコマンドを入力します。
 
-コマンド
+#### コマンド
 ```
 curl https://beamtest.soracom.io
 curl http://beam.soracom.io:8888
 ```
-結果
+#### 実行結果
 ```
 pi@raspberrypi:~ $ curl https://beamtest.soracom.io
 Hello Unknown Client...
@@ -94,7 +101,7 @@ Hello Unknown Client...
 HTTP プロトコルで Beam にアクセスした時に HTTPS リクエストの時と同じ結果が表示されます。もし、デバイスが HTTPS サーバーにアクセスできない場合も、Beam を利用することで、SSL アクセラレーターとしてサーバーに接続することができます。
 
 ### SIM　の認証情報を利用する
-SORACOM Air に接続された Raspberry Piはすでに、SORACOM によって認証されています。SORACOM は、ターゲットサーバーにSIMの情報を追加することができます。
+SORACOM Air に接続された Raspberry Piはすでに、SORACOM によって認証されています。SORACOM は、ターゲットサーバーと通信をする際に SIM の情報を追加することができます。
 <img src="https://docs.google.com/drawings/d/1JTKLrHZZg8AxF473Px94pyBSdMQu2K9-xrdTa2q4Ex0/pub?w=909&amp;h=433">
 「SIM グループ」をクリックし、Rasbperry Piに利用しているSIMのグループを選択します。SORACOM Beam の設定をクリックし、右側の「...」ボタンをクリックします。
 下部の「オプション」より、「IMSI ヘッダ」、「IMEI ヘッダ」、「署名ヘッダ付与」をオンにします。
@@ -107,18 +114,18 @@ SORACOM Air に接続された Raspberry Piはすでに、SORACOM によって�
 「登録」をクリックし、「HTTP 設定」画面に戻り、「保存」をクリックします。
 
 Raspberry Piに下記のコマンドを実行します。
-コマンド
+#### コマンド
 ```
 curl http://beam.soracom.io:8888
 ```
-結果
+#### 実行結果
 ```
 pi@raspberrypi:~ $ curl http://beam.soracom.io:8888
-Hello SORACOM Beam Client 89423xxxxxxxxxx !
+Hello SORACOM Beam Client 44010xxxxxxxxxx !
 
 == HTTP Headers ==
 HTTP_X_SORACOM_IMEI = 35636xxxxxxxxxx
-HTTP_X_SORACOM_IMSI = 89423xxxxxxxxxx
+HTTP_X_SORACOM_IMSI = 44010xxxxxxxxxx
 HTTP_X_SORACOM_SIGNATURE = ccafbf350fffd01f5f4fd0dac0b34da80870864b54c621c97c1125ba30f1e4a7
 HTTP_X_SORACOM_SIGNATURE_VERSION = 20151001
 HTTP_X_SORACOM_TIMESTAMP = 1494662049112
@@ -127,7 +134,7 @@ HTTP_X_SORACOM_TIMESTAMP = 1494662049112
 Pre shared key = topsecret
 
 stringToSign:
-x-soracom-imei=35636xxxxxxxxxxx-soracom-imsi=89423xxxxxxxxxxx-soracom-timestamp=1494662049112
+x-soracom-imei=35636xxxxxxxxxxx-soracom-imsi=44010xxxxxxxxxxx-soracom-timestamp=1494662049112
 
 calculated_signature:
 SHA256('topsecret'+stringToSign) = ccafbf350fffd01f5f4fd0dac0b34da80870864b54c621c97c1125ba30f1e4a7
@@ -139,7 +146,7 @@ signature:
 Match!
 ```
 結果は、SIMによって異なる箇所があります。
-Beam テストサーバーは、このリクエストがIMSI(89423xxxxxxxxxx)のSIMから送られたものだということを認識しています。サーバーはHTTP_X_SORACOM_IMSIをチェックすることで、IMSIの情報を知ることが可能です。
+Beam テストサーバーは、このリクエストがIMSI(44010xxxxxxxxxx)のSIMから送られたものだということを認識しています。サーバーはHTTP_X_SORACOM_IMSIをチェックすることで、IMSIの情報を知ることが可能です。
 
 偽装したアクセスを防ぐため、署名を確認します。サーバーは、「事前共有鍵」、IMSI、IMEI、タイムスタンプから計算します。もし署名が合致したら、このリクエストが設定したSIMからのものであると証明できます。
 
@@ -170,6 +177,22 @@ TCP から HTTPS への転送を試してみましょう。
 nc(netcat)プログラムを利用し、TCPのソケットの生データをBeamのエンドポイントとポートを特定して送ることが出来ます。
 署名を確認することで、サーバーはお客様のSIMを認証することができ、base64 にエンコードされたフォーマットでデータを受け取り、お客様が送ったオリジナルのデータと同じコンテンツをデコードします。
 
+#### コマンド
+```
+nc beam.soracom.io 23080
+foobar (or anything you want to submit)
+(Ctrl+C to exit)
+```
+#### 実行結果
+```
+pi@raspberrypi:~ $ nc beam.soracom.io 23080
+foobar
+200 Access Authorized: {"payload"=>"Zm9vYmFyCg=="} => foobar
 
-## 片付け
+^C
+```
+
+サーバ側では署名をチェックすることで SIM を認証して、base64 フォーマットでエンコードされたデータをデコードしてレスポンスを返しています。デコードされたデータが一途する事を確認してください。
+
+## 後片付け
 Beam 設定自体は費用が発生しないため、無料で設定をそのままにしておくことが出来ます。しかし、設定内容を消したい場合は、エントリポイントの設定の削除やグループ自体の削除をすることができます。
