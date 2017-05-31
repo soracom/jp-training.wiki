@@ -44,8 +44,13 @@ network={
 ## <a name="BOOT">Raspberry Pi を起動する</a>
 Raspberry Pi を起動します。
 
-1. SD カードを裏面の SD カードスロットに差し込みます
-2. Micro USB ケーブルを 側面のコネクタに差し込みます
+SD カードを裏面の SD カードスロットに差し込みます
+
+![](img/102/raspi1.jpg)
+
+Micro USB ケーブルを 側面のコネクタに差し込みます
+
+![](img/102/raspi2.jpg)
 
 赤の LED が点灯し、緑の LED が点滅して OS が起動します。
 
@@ -82,8 +87,7 @@ MacやiTunesをインストールしているWindowsホストからは、Raspber
 Windows では、[Tera Term](https://ja.osdn.net/projects/ttssh2/) 等のクライアントソフトを使用するとよいでしょう。  
 パッケージをダウンロードしてインストールした後、プログラムを立ち上げて以下のように接続先を指定して接続します。
 
-![teraterm-01](img/102/teraterm-01.png)
-
+![teraterm-01](img/102/teraterm-01.png)  
 ![teraterm-02](img/102/teraterm-02.png)
 
 Linux/Mac や Windows10 の Bash on Windows などから、コマンドラインで繋ぐには、以下の様にします。
@@ -98,7 +102,7 @@ raspberry
 #### 実行例
 ```
 ~$ ssh pi@192.168.123.101
-The authenticity of host '192.168.100.101 (192.168.123.101)' can't be established.
+The authenticity of host '192.168.123.101 (192.168.123.101)' can't be established.
 ECDSA key fingerprint is SHA256:abODe45Fy52bXHKiygjnrq8ahT4CJ67fwGt/rt2UIvY.
 Are you sure you want to continue connecting (yes/no)? yes (初回のみ)
 Warning: Permanently added '192.168.123.101' (ECDSA) to the list of known hosts.
