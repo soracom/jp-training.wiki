@@ -180,8 +180,8 @@ nc(netcat)プログラムを利用し、TCPのソケットの生データをBeam
 #### コマンド
 ```
 nc beam.soracom.io 23080
-foobar (or anything you want to submit)
-(Ctrl+C to exit)
+foobar (または任意の文字列)
+(Ctrl+C で止める)
 ```
 #### 実行結果
 ```
