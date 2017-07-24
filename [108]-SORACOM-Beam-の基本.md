@@ -52,18 +52,22 @@ Beam を利用するために、グループに SIM を所属させ、グルー�
 
 ### グループの作成
 まず、グループを作成します。
-画面の上部左にある「Menu」を開き、「SIM グループ」を開きます。「グループ」の画面の 「+ 追加」 をクリックし、新しいグループを作成します。
+画面の上部左にある「Menu」を開きます。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQenDhq7y-M-FVro3EFRfiiRiX8jjCvpq1mJn-71mBzGV74xoJf51azhgzCcktWgCgV_ezJ1ku6lOIp/pub?w=960&amp;h=720">
+「SIM グループ」を開きます。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vTPKhpzcsZtC0FDktmnIpQ7LdP1FYIW2RkkkhTziB5L3FluzqZgt6_LKXp0NHXr5FaNXgLRE8wS-pok/pub?w=960&amp;h=720">
+
+「グループ」の画面の 「+ 追加」 をクリックし、新しいグループを作成します。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vR4JKPdoeGUBqnPNCESD7A8WpdYh5NCTbn-09Cdm-0QMwYJJcXMVKvjKSNDv7Gm0hg0j61vOq_qsCV7/pub?w=960&amp;h=720">
 
 グループ名を尋ねられますが、お好きな名前を入力し登録します。（どんな名前を付けていただいても構いません。）
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vRy3mVYPZGpkE-V21wDU4QXjlE9SzxdbIo0c5cyixL3Wu4Ikc5LuvdlcFhY5-o_GTrfEx8TDIWYP1Eg/pub?w=960&amp;h=720">
 
 ### グループの設定
-グループのリストから、登録したグループ名をクリックし、グループの詳細ページを開きます。詳細ページには、様々な SORACOM のサービス名が書かれています。
+グループのリストから、登録したグループ名をクリックし、グループの詳細ページを開きます。
 「SORACOM Beam」をクリックし、Beam の設定画面を開きます。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vT5XkOFhJ2D8JLb9vtXYBOPkrJBl8tI7xMQtAO7UOpYTTqAmdxF7QQwL69iQOL02huji4OxU6oXaS6h/pub?w=960&amp;h=720">
+詳細ページには、様々な SORACOM のサービス名が書かれています。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQvu3TSGxW2WVbos2iOx_YCC9_aQ_2rY9H0V1CnhmkZHQVg38-WiUVu0fjQKAkQuURto8aNLZJoGHjO/pub?w=960&amp;h=720">
 
 「＋」ボタンをクリックし、エントリポイントリストから「HTTP エントリポイント」を選択します。
@@ -83,9 +87,10 @@ Beam を利用するために、グループに SIM を所属させ、グルー�
 
 ### SIM のグループを変更
 画面上部左の「Menu」より「SIM 管理」に遷移し、Raspberry Piに接続しているSIMを選択し、「操作」タブから「所属グループの変更」をクリックします。
-どのグループに所属させるかを設定するため、 ▼ をクリックしリストを表示します。先ほど作成したグループを選択します。
+
 最後に、「グループ変更」をクリックします。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vT_Ws_b6_C7abaUGMBNTQrIat8Zy9p4E-d4fLBb3-PrfN3jCTz50nS4pVXMBETKS4iqu5itFwwUdSIR/pub?w=960&amp;h=720">
+どのグループに所属させるかを設定するため、 ▼ をクリックしリストを表示します。先ほど作成したグループを選択します。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vRo-K2QkdCGTY8Gq2gv9HpKNbDa0Z2jqPK-X6cCRvR81Nmr9FmsnDcMcBEdPvRU7so2jJEyfELtUrjg/pub?w=960&amp;h=720">
 
 ### Raspberry Pi からテストを実行する
@@ -192,6 +197,10 @@ TCP から HTTPS への転送を試してみましょう。
 
 ### 設定を追加する
 「SIM グループ」をクリックし、設定したいグループ名を選択します。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT5XkOFhJ2D8JLb9vtXYBOPkrJBl8tI7xMQtAO7UOpYTTqAmdxF7QQwL69iQOL02huji4OxU6oXaS6h/pub?w=960&amp;h=720">
+詳細ページには、様々な SORACOM のサービス名が書かれています。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQvu3TSGxW2WVbos2iOx_YCC9_aQ_2rY9H0V1CnhmkZHQVg38-WiUVu0fjQKAkQuURto8aNLZJoGHjO/pub?w=960&amp;h=720">
+
 「SORACOM Beam」をクリックし、Beam の設定画面を開きます。
 「+」ボタンをクリックし、エントリポイントリストを表示します。その後、「TCP → HTTP/HTTPSエントリポイント」を選択します。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vRlerHpgpYzamNlYSUi_lhtDFtlpRNwYZqJSL9Ab5vO5TC2eH-NS0679JqkoXFAz8lkLjiG8btZkkHO/pub?w=960&amp;h=720">
@@ -231,3 +240,12 @@ foobar
 
 ## 後片付け
 Beam 設定自体は費用が発生しないため、無料で設定をそのままにしておくことが出来ます。しかし、設定内容を消したい場合は、エントリポイントの設定の削除やグループ自体の削除をすることができます。
+エントリポイントの削除は、Beam設定のページ左下の「-」をクリックし、右端に現れる「削除」ボタンをクリックします。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQeV_DyVnZcLsUs31NwsiXWGoNVGGWTnOMBbSejEa_XoWeZ5tp5-Ulyl_WntMoYyO9Z0I8rF7MwGDJu/pub?w=976&amp;h=176">
+
+グループの削除は、画面上部左の「Menu」から「SIMグループ」をクリックし、削除したいグループをクリックします。
+右端の「高度な設定」から、「このグループを削除」をクリックします。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTtA-Frq_Z6QdUmrJh5lyvnStZAGHJ1KSqg1ai5UvLZrWz_ZApW4JvSyLTZSZGdR3kk3VToukSUqnoX/pub?w=845&amp;h=435">
+
+赤色の背景の「このグループ」を削除をクリックし、グループを削除します。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSm7nT8ggGdwmVJqp1PbDB-1UiJeo7PpMqlrM6LJFpscr9EJxQUcAFumk684matiVmL1AkEdxJWpG0_/pub?w=946&amp;h=573">
