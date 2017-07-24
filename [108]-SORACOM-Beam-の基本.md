@@ -199,9 +199,8 @@ TCP から HTTPS への転送を試してみましょう。
 「SIM グループ」をクリックし、設定したいグループ名を選択します。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vT5XkOFhJ2D8JLb9vtXYBOPkrJBl8tI7xMQtAO7UOpYTTqAmdxF7QQwL69iQOL02huji4OxU6oXaS6h/pub?w=960&amp;h=720">
 詳細ページには、様々な SORACOM のサービス名が書かれています。
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vQvu3TSGxW2WVbos2iOx_YCC9_aQ_2rY9H0V1CnhmkZHQVg38-WiUVu0fjQKAkQuURto8aNLZJoGHjO/pub?w=960&amp;h=720">
-
 「SORACOM Beam」をクリックし、Beam の設定画面を開きます。
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQvu3TSGxW2WVbos2iOx_YCC9_aQ_2rY9H0V1CnhmkZHQVg38-WiUVu0fjQKAkQuURto8aNLZJoGHjO/pub?w=960&amp;h=720">
 「+」ボタンをクリックし、エントリポイントリストを表示します。その後、「TCP → HTTP/HTTPSエントリポイント」を選択します。
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vRlerHpgpYzamNlYSUi_lhtDFtlpRNwYZqJSL9Ab5vO5TC2eH-NS0679JqkoXFAz8lkLjiG8btZkkHO/pub?w=960&amp;h=720">
 
