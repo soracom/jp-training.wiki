@@ -100,6 +100,27 @@ Hello Unknown Client...
 ```
 HTTP プロトコルで Beam にアクセスした時に HTTPS リクエストの時と同じ結果が表示されます。もし、デバイスが HTTPS サーバーにアクセスできない場合も、Beam を利用することで、SSL アクセラレーターとしてサーバーに接続することができます。
 
+### ノート: HTTPS化によるデバイスの負荷を調べる
+
+HTTPS化によるデバイスの負荷がどの程度なのかを調べてみましょう。
+今回は `curl` コマンドの実行時間を `time` コマンドで確認してみます。
+
+```
+pi@raspberrypi:~ $ time curl https://beamtest.soracom.io
+...
+real    0m4.810s
+user    0m0.080s
+sys     0m0.020s
+
+pi@raspberrypi:~ $ time curl http://beam.soracom.io:8888
+...
+real    0m1.953s
+user    0m0.040s
+sys     0m0.010s
+```
+
+程度の差はあれども、総じてHTTPS化(TLS化)することによるハードウェア負荷の増大は明らかです。これによって通信速度の低下や、暗号化によるデータサイズの増加、電力消費の増加といった課題が発生します。このような観点からも、Beamの利用は検討に値すると考えられます。
+
 ### SIM　の認証情報を利用する
 SORACOM Air に接続された Raspberry Piはすでに、SORACOM によって認証されています。SORACOM は、ターゲットサーバーと通信をする際に SIM の情報を追加することができます。
 <img src="https://docs.google.com/drawings/d/1JTKLrHZZg8AxF473Px94pyBSdMQu2K9-xrdTa2q4Ex0/pub?w=909&amp;h=433">
