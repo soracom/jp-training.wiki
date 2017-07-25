@@ -96,7 +96,7 @@ ppp0      Link encap:Point-to-Point Protocol
 
 次に、インターネットへの疎通が出来るかどうかを確認しましょう。
 
-Google Public DNS (8.8.8.8) への到達生を ping コマンドで調べます。  
+Google Public DNS (8.8.8.8) への到達性を ping コマンドで調べます。  
 また、ifconfig.io というサイトにアクセスして、インターネットへ接続する際の IP アドレスを調べます。
 
 ### コマンド
