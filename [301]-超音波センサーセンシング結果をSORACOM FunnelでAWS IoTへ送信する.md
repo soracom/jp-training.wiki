@@ -1,0 +1,203 @@
+# [301] 超音波センサーセンシング結果をSORACOM FunnelでAWS IoTへ送信する
+
+ここでは、センサーを使ったセンシングの結果を、クラウド・アダプタ「[SORACOM Funnel](https://soracom.jp/services/funnel/)」を用いてAWSのIoT向けデータ処理基盤サービス「[AWS IoT](https://aws.amazon.com/jp/iot/)」へデータを送信します。
+
+## 前提条件
+以下を完了し、Raspberry Pi と 超音波センサー を用いて SORACOM Harvest で可視化ができていること
+
+― [201 超音波センサーを使ったセンシング](%5B201%5D-%E8%B6%85%E9%9F%B3%E6%B3%A2%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E3%82%BB%E3%83%B3%E3%82%B7%E3%83%B3%E3%82%B0)
+
+## 必要なもの
+
+### AWS側
+
+1. AWS IAM アカウントの下記情報や設定
+    * **アクセスキーID** および **シークレットアクセスキー**
+2. **AWS IoT カスタムエンドポイント**  
+   (AWS IoT管理画面の「設定」から参照できます)
+3. **AWS IoT トピック名**  
+   (本ハンズオンでは `soracom_training/#{imsi}` とします)
+
+※本ハンズオンテキストにおいては、AWSのIAMアカウントやAWS IoTの設定についての解説は行っておりません
+
+## <a name="about-awsiot">AWS IoTとは</a>
+
+AWS IoTとは、AWSが提供している「IoT向けデータ処理基盤サービス」です。下図の通り、IoTデバイスからのデータを「トピック」で受け、それに応じたルールが起動し、各種AWSサービスにデータを流していく事ができます。
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTXyG3oZhPF1KxRKtZRSiQbjS8jxBtI1BOkyNNrrEBP0JRFlaSIhzt4RtUhEWnZAqePMTtt-LfN2XTr/pub?w=960&amp;h=720">
+
+デバイスからの送信だけでなく、クラウド側からの制御要求も「トピック」を介してデバイスに送ることができる、双方向通信を行うことができるフルマネージドサービスです。
+
+## <a name="about-soracom-funnel">SORACOM Funnelとは</a>
+
+SORACOM Funnelとは、デバイスからのデータを特定のクラウドサービスに直接転送するクラウドリソースアダプターです。多くのIoT向けデータ処理基盤サービスに対応しており、本ハンズオンで用いるAWS IoTにも対応しています。
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRAthPvS2bL8a-UV2_Uh9RDUAwk60OlZsHlRlq1hwGZ83mVVotKTFXqX3N-ScuIpGyNNuw_DvQdPCx3/pub?w=903&amp;h=247">
+
+デバイスからAWS IoTやその他、IoT処理基盤サービスを利用する場合、通常はSDK等をデバイスにインストールしたうえで、SDKを用いたプログラムコードを準備する必要がありますが、SORACOM Funnelを利用すると、デバイスからは `funnel.soracom.io` というアドレスへデータを送信する処理のみで済むため、デバイス開発や保守が極めて容易になるメリットがあります。
+
+## SORACOM Funnel を使ってみる
+
+ここからは SORACOM Funnel(以下 Funnel)を有効化する作業を行っていただき、AWS IoTへデータ送信を行います。
+
+### Funnel を有効にする
+
+1. SORACOM Webコンソールのメニューから SIMグループ一覧を表示します
+2. SIMグループ `トレーニング` を開きます
+3. SIMグループ `トレーニング` の中の **SORACOM Funnelの設定** を開きます
+4. SORACOM Funnelの設定のスイッチ を *ON* にし、下記のように設定します
+
+* 転送先サービス: *AWS IoT*
+* 転送先 URL: *https://[AWS IoT カスタムエンドポイント]/soracom_training/#{imsi}*
+    * 注意: 上記URLにおいて `[AWS IoT カスタムエンドポイント]` は、事前に準備したエンドポイントURLで置き換えてください。また `#{imsi}` は **そのままの文字列で入力してください**
+* 送信データ形式: *JSON*
+
+![]()
+
+ここまでの入力が完了したら、認証情報の右側にある「**＋**」をクリックしてください
+
+すると、下記ウィンドウが開きますので、設定します
+
+* 認証情報ID: `awsiot-cred0`
+* 概要: `Credential for AWS IoT No.0`
+* AWS Access Key ID: **アクセスキーID**
+* AWS Secret Access Key: **シークレットアクセスキー**
+
+※アクセスキーID および シークレットアクセスキー は、事前に準備した値を使用してください
+
+![]()
+
+以上を入力したら **登録** をクリックしてください。認証情報に先ほどの *awsiot-cred0* が表示されているのを確認して **保存** をクリックしてください
+
+![]()
+
+以上で SORACOM Funnel の設定は終了です
+
+### データ送信のテスト
+それでは、Raspberry Pi からデータを送信してみましょう。実際のセンサーデータを送る前に、コマンドラインでダミーデータを送ってみたいと思います。
+
+#### コマンド
+curl コマンドで、JSON形式データを HTTP POST リクエストで送信します。  
+SORACOM Air SIM で認証が出来ていますので特に認証情報などは必要ありませんが、SORACOM プラットフォーム側ではどの SIM からデータが送信されたかを知ることが出来ます。
+
+```
+curl -vH content-type:application/json -d '{"distance":1}' funnel.soracom.io
+```
+
+#### 実行結果
+```
+pi@raspberrypi:~ $ curl -vH content-type:application/json -d '{"distance":1}' funnel.soracom.io
+
+
+```
+
+レスポンスコードが `HTTP/1.1 201 Created` になっていれば、データの作成が完了しています。コンソールで確認してみましょう。
+
+### データの確認
+
+送信されたデータをAWS側で確認する方法はいくつか存在しますが、一番容易なのがAWS IoTの管理画面上で `soracom_training/+` というトピックをサブスクライブ(購読)することです。詳細な操作は割愛いたしますが、下図のように確認することができます。
+
+![]()
+
+### センサーデータを Funnel に送信する
+実際のセンサーデータを Funnel に送ってみましょう。
+
+
+#### コマンド
+```
+curl -O http://soracom-files.s3.amazonaws.com/handson/ultrasonic_funnel.py
+python ultrasonic_funnel.py
+(Ctrl+Cで止める)
+```
+
+#### 実行結果
+```
+pi@raspberrypi:~ $ curl -O http://soracom-files.s3.amazonaws.com/handson/ultrasonic_funnel.py
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  1029  100  1029    0     0   8291      0 --:--:-- --:--:-- --:--:--  8365
+pi@raspberrypi:~ $ python ultrasonic_funnel.py
+- 距離を測定
+距離: 9.4 cm
+- Funnel にデータ送信中
+<Response [201]>
+
+- 距離を測定
+距離: 9.4 cm
+- Funnel にデータ送信中
+<Response [201]>
+
+^CTraceback (most recent call last):
+  File "ultrasonic_funnel.py", line 32, in <module>
+    time.sleep(wait)
+KeyboardInterrupt
+```
+
+### プログラムコード解説
+> http://soracom-files.s3.amazonaws.com/jp-training/201/ultrasonic_funnel.py
+
+`ultrasonic_harvest.py` からの変更点を掲載いたします。
+
+```diff
+$ diff -u ultrasonic_harvest.py ultrasonic_funnel.py
+--- ultrasonic_harvest.py       2017-09-26 01:23:42.644457400 +0900
++++ ultrasonic_funnel.py        2017-09-26 01:23:10.423848400 +0900
+@@ -14,15 +14,15 @@
+         print "距離: %.1f cm" % (distance)
+         headers = {'Content-Type': 'application/json'}
+         payload = {'distance': round(distance*10)/10 }
+-        print "- Harvest にデータ送信中"
++        print "- Funnel にデータ送信中"
+         try:
+-            r = requests.post('http://harvest.soracom.io', data=json.dumps(payload), headers=headers, timeout=5)
++            r = requests.post('http://funnel.soracom.io', data=json.dumps(payload), headers=headers, timeout=5)
+             print r
+         except requests.exceptions.ConnectTimeout:
+             print 'ERROR: コネクションタイムアウト - 3G接続を確認して下さい'
+             sys.exit(1)
+         if r.status_code == 400:
+-            print 'ERROR: データを送信出来ませんでした - Harvest を有効にしているか確認して下さい'
++            print 'ERROR: データを送信出来ませんでした - Funnel を有効にしているか確認して下さい'
+             sys.exit(1)
+         print
+
+@@ -30,4 +30,3 @@
+     wait = start_time + interval - time.time()
+     if wait > 0:
+         time.sleep(wait)
+```
+
+ご覧いただいている通り、3行しか変更点がありません。そのうち2行は表記上の変更点であるため、実質の変更は `request.post` における送信先URLのみです。
+
+このように Harvest へのデータ送信が確認できたならば、 クラウドへデータ送信を行うように変更するのも Funnel を利用すれば最小限の変更で済むということがご覧いただけたかと思います。
+
+## トラブルシュート
+
+### SORACOM側
+
+* デバイスをグループに関連付けていない（もしくは、間違ったグループに関連付けている）
+* SORACOM Funnel がONになっていない (リロードしてみてください)
+    * 転送先 URLの指定が間違っている
+        * https:// を入れ忘れている
+        * 末尾に / 等を入れてしまっている → 不要です
+        * `#{imsi}` という文字列を自分で置き換えてしまっている → 置き換えは不要です。 `#{imsi}` はそのまま入力してください
+    
+### AWS側
+
+* IAMアカウントに iot:Publish 権限が無い
+* トピックに紐づくルールが存在しない、設定が完了できていない
+
+## FAQ
+
+### SORACOM Funnel と SORACOM Harvest 、同時に ON になってる場合は、どういう挙動になるの？
+
+1つのグループに複数の設定が含まれている場合、サービス名の頭文字のABC順が最も若いもの だけ が有効となります。一度に複数のサービスにデータ送信することはできません。
+
+例えば、1つのグループでBeam, Funnel, Harvestが全て有効になっている場合、Beamにデータが送信されます。本ハンズオンでは Harvest が有効なグループに対して Funnel を有効にしたため、 Funnel が有効となり Harvest へはデータが送信されておりません。（この状態でも Harvest の課金はされますのでご注意ください）
+
+## 後片付け
+SORACOM Funnel は通信量に応じて課金されるタイプのサービスであり、設定が残っていても費用が掛かることはありません。
+ですが、SORACOM Funnel を使わない場合には、SIM グループで Funnel を無効にするか、グループの割り当てを外しておきましょう。
+
+## まとめ
+以上で本章は終わりです。SORACOM Funnelの設定に加え、SORACOM Harvestで利用したデータ送信プログラムの再利用性の高さがポイントとなります。
