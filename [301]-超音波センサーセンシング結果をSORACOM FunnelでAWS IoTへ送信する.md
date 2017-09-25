@@ -105,14 +105,14 @@ pi@raspberrypi:~ $ curl -vH content-type:application/json -d '{"distance":1}' fu
 
 #### コマンド
 ```
-curl -O http://soracom-files.s3.amazonaws.com/handson/ultrasonic_funnel.py
+curl -O http://soracom-files.s3.amazonaws.com/jp-training/301/ultrasonic_funnel.py
 python ultrasonic_funnel.py
 (Ctrl+Cで止める)
 ```
 
 #### 実行結果
 ```
-pi@raspberrypi:~ $ curl -O http://soracom-files.s3.amazonaws.com/handson/ultrasonic_funnel.py
+pi@raspberrypi:~ $ curl -O http://soracom-files.s3.amazonaws.com/jp-training/301/ultrasonic_funnel.py
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  1029  100  1029    0     0   8291      0 --:--:-- --:--:-- --:--:--  8365
@@ -134,7 +134,7 @@ KeyboardInterrupt
 ```
 
 ### プログラムコード解説
-> http://soracom-files.s3.amazonaws.com/jp-training/201/ultrasonic_funnel.py
+> http://soracom-files.s3.amazonaws.com/jp-training/301/ultrasonic_funnel.py
 
 `ultrasonic_harvest.py` からの変更点を掲載いたします。
 
@@ -178,26 +178,32 @@ $ diff -u ultrasonic_harvest.py ultrasonic_funnel.py
 * デバイスをグループに関連付けていない（もしくは、間違ったグループに関連付けている）
 * SORACOM Funnel がONになっていない (リロードしてみてください)
     * 転送先 URLの指定が間違っている
-        * https:// を入れ忘れている
-        * 末尾に / 等を入れてしまっている → 不要です
+        * 先頭に `https://` を入れ忘れている → 先頭が `https://` から始まるようにしてください
+        * 末尾に `/` 等を入れてしまっている → 不要です
         * `#{imsi}` という文字列を自分で置き換えてしまっている → 置き換えは不要です。 `#{imsi}` はそのまま入力してください
     
 ### AWS側
 
-* IAMアカウントに iot:Publish 権限が無い
+* IAMアカウントに *iot:Publish* 権限が無い
 * トピックに紐づくルールが存在しない、設定が完了できていない
 
 ## FAQ
 
 ### SORACOM Funnel と SORACOM Harvest 、同時に ON になってる場合は、どういう挙動になるの？
 
-1つのグループに複数の設定が含まれている場合、サービス名の頭文字のABC順が最も若いもの だけ が有効となります。一度に複数のサービスにデータ送信することはできません。
+1つのグループに複数の設定が含まれている場合、サービス名の頭文字のABC順が最も若いもの **だけ** が有効となります。一度に複数のサービスにデータ送信することはできません。
 
 例えば、1つのグループでBeam, Funnel, Harvestが全て有効になっている場合、Beamにデータが送信されます。本ハンズオンでは Harvest が有効なグループに対して Funnel を有効にしたため、 Funnel が有効となり Harvest へはデータが送信されておりません。（この状態でも Harvest の課金はされますのでご注意ください）
 
 ## 後片付け
 SORACOM Funnel は通信量に応じて課金されるタイプのサービスであり、設定が残っていても費用が掛かることはありません。
 ですが、SORACOM Funnel を使わない場合には、SIM グループで Funnel を無効にするか、グループの割り当てを外しておきましょう。
+
+### 金額の目安
+
+* SORACOM Funnel: 556リクエスト → 約1円 (税別)
+
+※上記金額は目安です。正確には[利用料金](https://soracom.jp/services/funnel/price/)をご覧ください
 
 ## まとめ
 以上で本章は終わりです。SORACOM Funnelの設定に加え、SORACOM Harvestで利用したデータ送信プログラムの再利用性の高さがポイントとなります。
