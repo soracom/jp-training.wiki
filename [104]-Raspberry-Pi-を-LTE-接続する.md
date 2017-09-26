@@ -26,10 +26,10 @@ SIM カードを切り欠きにあわせてアダプタにはめると、この�
 
 ![](img/104/sim3.jpg)
 
-## SIM を モデムに入れて Raspberry Pi に接続する
-以下の要領で、SIM カードをモデムに入れ、Raspberry Pi に接続します。
+## SIM を モデムに入れる
+以下の要領で、SIM カードをモデムに入れます。
 
-TODO ![](img/104/AK-020.png)
+![](img/104/MKI.png)
 
 ## PC でモデムの設定を行う
 PC にモデムを接続し、 http://192.168.1.1 のアドレスにアクセスし、ユーザ名・パスワード admin/admin でログインします。
@@ -62,6 +62,9 @@ LTE APN に、soracom.io と指定します。
 
 ## Raspberry Pi に接続する
 Raspberry Pi に LTE モデムを接続します。
+
+![](img/104/raspi.jpg)
+
 Raspberry Pi に SSH でログインして、以下のコマンドを実行し、LTE 接続が出来ているかを確認します。
 
 Google Public DNS (8.8.8.8) への到達性を ping コマンドで調べます。  
