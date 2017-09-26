@@ -9,7 +9,7 @@
 
 ## 必要なもの
 
-### AWS側
+### AWS側から得るもの
 
 1. AWS IAM アカウントの下記情報や設定
     * **アクセスキーID** および **シークレットアクセスキー**
@@ -40,36 +40,37 @@ SORACOM Funnelとは、デバイスからのデータを特定のクラウドサ
 
 ここからは SORACOM Funnel(以下 Funnel)を有効化する作業を行っていただき、AWS IoTへデータ送信を行います。
 
-### Funnel を有効にする
+### Funnel を有効
+
+※本ハンズオンでは `トレーニング` という SIMグループが作成されている前提で進めております。作成されていない場合はSIMグループを作成したのちに、本手順に進んでください。
 
 1. SORACOM Webコンソールのメニューから SIMグループ一覧を表示します
 2. SIMグループ `トレーニング` を開きます
 3. SIMグループ `トレーニング` の中の **SORACOM Funnelの設定** を開きます
-4. SORACOM Funnelの設定のスイッチ を *ON* にし、下記のように設定します
+4. SIMグループの設定内「SORACOM Funnel」のスイッチ を *ON* にした上で、下記のように設定します
 
 * 転送先サービス: *AWS IoT*
-* 転送先 URL: *https://[AWS IoT カスタムエンドポイント]/soracom_training/#{imsi}*
-    * 注意: 上記URLにおいて `[AWS IoT カスタムエンドポイント]` は、事前に準備したエンドポイントURLで置き換えてください。また `#{imsi}` は **そのままの文字列で入力してください**
+* 転送先 URL: `https://[AWS IoT カスタムエンドポイント]/soracom_training/#{imsi}`
+    * 注意: `[AWS IoT カスタムエンドポイント]` は、事前に準備した **エンドポイントURL** で置き換えてください。また `#{imsi}` は **そのままの文字列で入力してください**
 * 送信データ形式: *JSON*
 
-![]()
+![Funnel設定](img/301/funnel0.png)
 
-ここまでの入力が完了したら、認証情報の右側にある「**＋**」をクリックしてください
-
-すると、下記ウィンドウが開きますので、設定します
+ここまでの入力が完了したら、認証情報の右側にある「**＋**」をクリックしてください。  
+すると、「認証情報を登録」ウィンドウが開きますので、下記のように設定します
 
 * 認証情報ID: `awsiot-cred0`
 * 概要: `Credential for AWS IoT No.0`
-* AWS Access Key ID: **アクセスキーID**
-* AWS Secret Access Key: **シークレットアクセスキー**
+* AWS Access Key ID: 事前に準備した**アクセスキーID**
+* AWS Secret Access Key: 事前に準備した**シークレットアクセスキー**
 
-※アクセスキーID および シークレットアクセスキー は、事前に準備した値を使用してください
+以上を入力したら **登録** をクリックしてください。
 
-![]()
+![認証情報設定](img/301/funnel1.png)
 
-以上を入力したら **登録** をクリックしてください。認証情報に先ほどの *awsiot-cred0* が表示されているのを確認して **保存** をクリックしてください
+Funnel の設定画面に戻ります。「認証情報」に先ほどの *awsiot-cred0* が表示されているのを確認して **保存** をクリックしてください
 
-![]()
+![Funnel完了](img/301/funnel2.png)
 
 以上で SORACOM Funnel の設定は終了です
 
@@ -87,21 +88,36 @@ curl -vH content-type:application/json -d '{"distance":1}' funnel.soracom.io
 #### 実行結果
 ```
 pi@raspberrypi:~ $ curl -vH content-type:application/json -d '{"distance":1}' funnel.soracom.io
-
-
+* Rebuilt URL to: funnel.soracom.io/
+*   Trying 100.127.65.43...
+* TCP_NODELAY set
+* Connected to funnel.soracom.io (100.127.65.43) port 80 (#0)
+> POST / HTTP/1.1
+> Host: funnel.soracom.io
+> User-Agent: curl/7.52.1
+> Accept: */*
+> content-type:application/json
+> Content-Length: 14
+> 
+* upload completely sent off: 14 out of 14 bytes
+< HTTP/1.1 204 No Content
+< Date: Tue, 26 Sep 2017 02:50:23 GMT
+< Connection: keep-alive
+< 
+* Curl_http_done: called premature == 0
+* Connection #0 to host funnel.soracom.io left intact
 ```
 
-レスポンスコードが `HTTP/1.1 201 Created` になっていれば、データの作成が完了しています。コンソールで確認してみましょう。
+レスポンスコードが `HTTP/1.1 204 No Content` になっていれば、データの作成が完了しています。コンソールで確認してみましょう。
 
 ### データの確認
 
-送信されたデータをAWS側で確認する方法はいくつか存在しますが、一番容易なのがAWS IoTの管理画面上で `soracom_training/+` というトピックをサブスクライブ(購読)することです。詳細な操作は割愛いたしますが、下図のように確認することができます。
+送信されたデータをAWS側で確認する方法はいくつか存在しますが、一番容易なのがAWS IoTの管理画面上のテスト機能で `soracom_training/#` というトピックをサブスクライブ(購読)することです。詳細な操作は割愛いたしますが、下図のように確認することができます。
 
-![]()
+![AWS IoT](img/301/awsiot-testing.png)
 
 ### センサーデータを Funnel に送信する
 実際のセンサーデータを Funnel に送ってみましょう。
-
 
 #### コマンド
 ```
@@ -120,12 +136,12 @@ pi@raspberrypi:~ $ python ultrasonic_funnel.py
 - 距離を測定
 距離: 9.4 cm
 - Funnel にデータ送信中
-<Response [201]>
+<Response [204]>
 
 - 距離を測定
 距離: 9.4 cm
 - Funnel にデータ送信中
-<Response [201]>
+<Response [204]>
 
 ^CTraceback (most recent call last):
   File "ultrasonic_funnel.py", line 32, in <module>
@@ -173,19 +189,21 @@ $ diff -u ultrasonic_harvest.py ultrasonic_funnel.py
 
 ## トラブルシュート
 
-### SORACOM側
+#### curlコマンドの結果 (もしくは `ultrasonic_funnel.py` の結果)が `400 Bad Request` だった
 
-* デバイスをグループに関連付けていない（もしくは、間違ったグループに関連付けている）
-* SORACOM Funnel がONになっていない (リロードしてみてください)
-    * 転送先 URLの指定が間違っている
-        * 先頭に `https://` を入れ忘れている → 先頭が `https://` から始まるようにしてください
-        * 末尾に `/` 等を入れてしまっている → 不要です
-        * `#{imsi}` という文字列を自分で置き換えてしまっている → 置き換えは不要です。 `#{imsi}` はそのまま入力してください
-    
-### AWS側
+* 原因: SIMがFunnelが有効なSIMグループに所属していない
+    * 対策1a: Funnelが有効なSIMグループに所属させてください
+    * 対策1b: SIMグループ内でFunnelを有効(ON)にしてください
 
-* IAMアカウントに *iot:Publish* 権限が無い
-* トピックに紐づくルールが存在しない、設定が完了できていない
+#### AWS IoT側でデータ着信が確認できない
+
+* 原因1: Funnel設定内の転送先URLが間違っている
+    * 対策1a: 先頭に `https://` を入れ忘れている → 先頭が `https://` から始まるようにしてください
+    * 対策1b: 末尾に `/` 等を入れてしまっている → 不要です
+    * 対策1c: `#{imsi}` という文字列を自分で置き換えてしまっている → 置き換えは不要です。 `#{imsi}` はそのまま入力してください    
+* 原因2: Funnel設定内の認証情報が無効
+    * 対策1a: AWS IAMアカウントから得た認証情報をSORACOMの認証情報ストアへ写し間違えている → SORACOMの認証情報ストアから対象の認証情報の削除を行い、再度作成したうえでFunnelの認証情報に指定してください
+    * 対策1b: AWS IAMアカウント *iot:Publish* 権限が無い → AWS側の管理者に *iot:Publish* 権限を付与するよう依頼してください
 
 ## FAQ
 
