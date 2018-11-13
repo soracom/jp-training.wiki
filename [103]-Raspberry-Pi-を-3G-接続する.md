@@ -122,12 +122,12 @@ rtt min/avg/max/mdev = 340.908/347.329/361.814/8.434 ms
 pi@raspberrypi:~ $ curl ifconfig.io
 xxx.xxx.xxx.xxx
 pi@raspberrypi:~ $ host $(curl -s ifconfig.io)
-xxx.xxx.xxx.xxx.in-addr.arpa domain name pointer ec2-xxx-xxx-xxx-xxx.ap-northeast-1.compute.amazonaws.com.
+xxx.xxx.xxx.xxx.in-addr.arpa domain name pointer xxx-xxx-xxx-xxx.soracom.io.
 ```
 
-SORACOM プラットフォームは AWS(Amazon Web Services)クラウド 上で稼働しているため、外部サイトから見ると AWS からのアクセスに見えることが確認出来ました。
+インターネットに接続する際の IP アドレスが SORACOM ドメインになっていることが確認できました。
 
 ## まとめ
-これで Raspberry Pi が SORACOM Air SIM を使ってクラウドに接続され、インターネットへ接続出来たことを確認できました。
+これで Raspberry Pi が SORACOM Air SIM を使ってインターネットへ接続出来たことを確認できました。
 
 以上で、本章は完了となります。
