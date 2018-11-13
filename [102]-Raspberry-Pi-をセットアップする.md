@@ -10,16 +10,14 @@ Raspberry Pi 用の OS のインストールは、Micro SD カードに OS イ�
 
 ### Raspbian イメージのダウンロード
 Raspbian の OS イメージは、https://www.raspberrypi.org/downloads/raspbian/ からダウンロード出来ます。  
-右側の、Raspbian Jessie Lite のイメージを ZIP 形式でダウンロードします。
+右側の、Raspbian Stretch Lite のイメージを ZIP 形式でダウンロードします。
 
 ![ダウンロードページ](img/102/download.png)
-
-ダウンロードが完了したら、ZIP ファイルを解凍して 2017-04-10-raspbian-jessie-lite.img を取り出します。
 
 ### Raspbian イメージを書き込む
 SDカードへの書き込みには、Ethcer(https://etcher.io) を使います。  
 ご使用の環境に合わせたインストーラをダウンロードし、起動します。  
-先ほどダウンロードしたイメージを選択し、書き込み先を指定して、Flash! を押すと書き込みを行います。
+先ほどダウンロードしたZIP形式のファイルを選択し、書き込み先を指定して、Flash! を押すと書き込みを行います。
 
 ![Ethcer](img/102/ethcer.png)
 
@@ -34,6 +32,7 @@ Flash Complete! となれば、書き込みは完了です。
 
 wpa_supplicant.conf のフォーマットは
 ```
+ctrl_interface=/var/run/wpa_supplicant
 network={
 	ssid="soracom-event"
 	psk="soracom7"
