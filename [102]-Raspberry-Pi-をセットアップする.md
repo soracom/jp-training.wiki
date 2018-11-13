@@ -12,7 +12,7 @@ Raspberry Pi 用の OS のインストールは、Micro SD カードに OS イ�
 Raspbian の OS イメージは、https://www.raspberrypi.org/downloads/raspbian/ からダウンロード出来ます。  
 右側の、Raspbian Stretch Lite のイメージを ZIP 形式でダウンロードします。
 
-![ダウンロードページ](img/102/download.png)
+![ダウンロードページ](img/102/download2.png)
 
 ### Raspbian イメージを書き込む
 SDカードへの書き込みには、Ethcer(https://etcher.io) を使います。  
